@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>GTC Permit &amp; MSRA Tracker</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;background:#EEF1F4;color:#17232E}button{font:inherit;min-height:48px;padding:0 24px;border:0;border-radius:6px;background:#1D5FA8;color:#fff}</style></head>
+<body><p id="m">Opening GTC Permit &amp; MSRA Tracker...</p><button id="b" hidden onclick="location.reload()">Try again</button>
+<script>
+var U='https://script.google.com/macros/s/AKfycbwtdy9GMDSVccNZ29AVYWQ02WFUmHXJ5q3GG12rX4vftTVRJpJompVNHwVwz9ywYG8T/exec';
+fetch(U,{method:'POST',credentials:'omit',body:JSON.stringify({fn:'page'})}).then(function(r){return r.json()}).then(function(r){
+  if(!r.ok)throw 0;
+  var h=r.data.replace('<script>',function(){return '<script>var API_URL='+JSON.stringify(U)+';'});
+  document.open();document.write(h);document.close();
+}).catch(function(){document.getElementById('m').textContent='The tracker could not be opened. Check the internet connection and try again.';document.getElementById('b').hidden=false});
+</script></body></html>
